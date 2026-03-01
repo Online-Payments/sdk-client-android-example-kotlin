@@ -1,5 +1,11 @@
-/**
- * Copyright © 2024 Global Collect Services. All rights reserved.
+/*
+ * Do not remove or alter the notices in this preamble.
+ *
+ * Copyright © 2026 Worldline and/or its affiliates.
+ *
+ * All rights reserved. License grant and user rights and obligations according to the applicable license agreement.
+ *
+ * Please contact Worldline for questions regarding license and user rights.
  */
 
 package com.onlinepayments.client.kotlin.exampleapp.xml
@@ -47,7 +53,7 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun setOnBackPressedListener() {
-        onBackPressedDispatcher.addCallback(this, object: OnBackPressedCallback(true) {
+        onBackPressedDispatcher.addCallback(this, object : OnBackPressedCallback(true) {
             override fun handleOnBackPressed() {
                 val currentFragment = navHostFragment.findNavController().currentDestination?.id
                 when {
@@ -56,6 +62,7 @@ class MainActivity : AppCompatActivity() {
                             PaymentResultFragmentDirections.navigateToPaymentConfigurationFragment()
                         )
                     }
+
                     navHostFragment.childFragmentManager.backStackEntryCount != 0 -> {
                         navHostFragment.findNavController().popBackStack()
                     }
@@ -77,7 +84,7 @@ class MainActivity : AppCompatActivity() {
 
     private fun observeSessionStatus() {
         paymentSharedViewModel.globalErrorMessage.observe(this) { globalErrorMessage ->
-            if(globalErrorMessage != null) {
+            if (globalErrorMessage != null) {
                 Log.e(javaClass.name, "Global error message: $globalErrorMessage")
                 Snackbar.make(
                     binding.mainActivityContainer,
@@ -109,7 +116,8 @@ class MainActivity : AppCompatActivity() {
     private fun initStepIndicator() {
         binding.mainStepIndicator.stepType = StepIndicator.StepType.Mixed(
             listOf(
-                Pair(StepIndicator.StepType.StepIndicatorTypeMixedOption.ICON,
+                Pair(
+                    StepIndicator.StepType.StepIndicatorTypeMixedOption.ICON,
                     R.drawable.ic_settings
                 ),
                 Pair(StepIndicator.StepType.StepIndicatorTypeMixedOption.TEXT, "1"),
